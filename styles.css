@@ -1,0 +1,2032 @@
+/* Goodluck Suppliers: design tokens. Type scale and spacing step by ~1.618 (golden ratio) */
+:root {
+    --o: #D96B2B;
+    --o2: #F1843B;
+    --ob: #A9471C;
+    --cream: #FFF8F0;
+    --gold: #E9B34A;
+    --brown: #39271F;
+    --w: #fff;
+    --phi: 1.618;
+    --s1: .5rem;
+    --s2: .8rem;
+    --s3: 1.3rem;
+    --s4: 2.1rem;
+    --s5: 3.4rem;
+    --s6: 5.5rem;
+    --r: 18px;
+    --ease: cubic-bezier(.2, .7, .2, 1)
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px
+}
+
+body {
+    margin: 0;
+    font: 400 1rem/1.65 'DM Sans', system-ui, sans-serif;
+    color: var(--brown);
+    background: var(--cream);
+    overflow-x: hidden
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    line-height: 1.05;
+    letter-spacing: -.025em;
+    margin: 0
+}
+
+h1 {
+    font-size: clamp(2.6rem, 7vw, 5.6rem);
+    font-weight: 800
+}
+
+h2 {
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    font-weight: 800;
+    margin-bottom: var(--s4);
+    max-width: 18ch
+}
+
+h3 {
+    font-size: 1.6rem
+}
+
+em {
+    font-style: normal;
+    color: var(--o)
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+:focus-visible {
+    outline: 3px solid var(--o2);
+    outline-offset: 3px
+}
+
+.wrap {
+    width: min(1200px, 100% - 2.4rem);
+    margin: 0 auto
+}
+
+.sec {
+    padding: var(--s6) 0;
+    position: relative
+}
+
+.tint {
+    background: linear-gradient(180deg, #FFEFDD, var(--cream))
+}
+
+.dark {
+    background: var(--brown);
+    color: #FBEBDD
+}
+
+.dark h2 {
+    color: #fff
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .85rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: transform .3s var(--ease), box-shadow .3s, background .3s
+}
+
+.btn:hover {
+    transform: translateY(-3px)
+}
+
+.btn-p {
+    background: linear-gradient(135deg, var(--o2), var(--o));
+    color: #fff;
+    box-shadow: 0 8px 22px -8px var(--o)
+}
+
+.btn-p:hover {
+    box-shadow: 0 14px 28px -8px var(--o)
+}
+
+.btn-g {
+    background: rgba(255, 255, 255, .7);
+    box-shadow: inset 0 0 0 1.5px var(--brown)
+}
+
+.btn-wa {
+    background: var(--brown);
+    color: #fff
+}
+
+.btn-wa:hover {
+    background: #1f8f4e
+}
+
+/* Nav */
+.nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    transition: background .35s, box-shadow .35s, padding .35s;
+    padding: .6rem 0
+}
+
+.nav.on {
+    background: rgba(255, 248, 240, .88);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 30px -14px rgba(57, 39, 31, .3)
+}
+
+.nav-in {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    justify-content: space-between
+}
+
+.logo img {
+    border-radius: 50%;
+    display: block
+}
+
+#menu {
+    display: flex;
+    gap: 1.5rem;
+    position: relative
+}
+
+#menu a {
+    padding: .4rem 0;
+    font-weight: 500;
+    opacity: .8
+}
+
+#menu a:hover {
+    opacity: 1
+}
+
+.ind {
+    position: absolute;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--o);
+    transition: left .4s var(--ease), width .4s var(--ease);
+    left: 0;
+    width: 0
+}
+
+.burger {
+    display: none;
+    background: none;
+    border: 0;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    position: relative
+}
+
+.burger i {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 2px;
+    background: var(--brown);
+    transition: .3s
+}
+
+.burger i:first-child {
+    top: 17px
+}
+
+.burger i:last-child {
+    top: 25px
+}
+
+.burger[aria-expanded=true] i:first-child {
+    top: 21px;
+    transform: rotate(45deg)
+}
+
+.burger[aria-expanded=true] i:last-child {
+    top: 21px;
+    transform: rotate(-45deg)
+}
+
+/* Hero */
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 0 var(--s5);
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(1200px 600px at 80% 10%, #FFE2C4, transparent), var(--cream)
+}
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(217, 107, 43, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(217, 107, 43, .09) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(circle at 70% 40%, #000, transparent 70%);
+    animation: pan 24s linear infinite
+}
+
+@keyframes pan {
+    to {
+        background-position: 56px 56px
+    }
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .45;
+    animation: fl 14s ease-in-out infinite alternate
+}
+
+.b1 {
+    width: 380px;
+    height: 380px;
+    background: var(--o2);
+    right: -80px;
+    top: 60px
+}
+
+.b2 {
+    width: 260px;
+    height: 260px;
+    background: var(--gold);
+    left: -60px;
+    bottom: 40px;
+    animation-delay: -6s
+}
+
+@keyframes fl {
+    to {
+        transform: translate(-40px, 50px) scale(1.15)
+    }
+}
+
+.hero-in {
+    display: grid;
+    grid-template-columns: 1.618fr 1fr;
+    gap: var(--s4);
+    align-items: center;
+    position: relative
+}
+
+.eyebrow {
+    font-weight: 700;
+    letter-spacing: .14em;
+    font-size: .8rem;
+    color: var(--ob);
+    margin: 0 0 var(--s3)
+}
+
+.ln {
+    display: block;
+    overflow: hidden;
+    padding-bottom: .08em
+}
+
+.ln>span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: up 1s var(--ease) .15s forwards
+}
+
+.ln+.ln>span {
+    animation-delay: .3s
+}
+
+.grad {
+    background: linear-gradient(100deg, var(--ob), var(--o2) 60%, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+@keyframes up {
+    to {
+        transform: none
+    }
+}
+
+.lead {
+    font-size: 1.2rem;
+    max-width: 52ch;
+    margin: var(--s3) 0 var(--s4)
+}
+
+.cta {
+    display: flex;
+    gap: var(--s2);
+    flex-wrap: wrap
+}
+
+.h-a {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fi .9s var(--ease) .6s forwards
+}
+
+.cta.h-a {
+    animation-delay: .8s
+}
+
+.stack.h-a {
+    animation-delay: .5s
+}
+
+.grad{
+    font-size: 50px;
+    color: #D96B2B;
+    color: #3b2110;
+}
+
+
+/* ==========================================
+   GOODLUCK SUPPLIERS - RESPONSIVE HERO
+   Six categories surrounding the central orb
+   ========================================== */
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 0 var(--s5);
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(1200px 600px at 80% 10%, #FFE2C4, transparent),
+        var(--cream);
+}
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(217, 107, 43, .09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 107, 43, .09) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(circle at 70% 40%, #000, transparent 70%);
+    animation: pan 24s linear infinite;
+}
+
+@keyframes pan {
+    to {
+        background-position: 56px 56px;
+    }
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .45;
+    animation: fl 14s ease-in-out infinite alternate;
+}
+
+.b1 {
+    width: 380px;
+    height: 380px;
+    background: var(--o2);
+    right: -80px;
+    top: 60px;
+}
+
+.b2 {
+    width: 260px;
+    height: 260px;
+    background: var(--gold);
+    left: -60px;
+    bottom: 40px;
+    animation-delay: -6s;
+}
+
+@keyframes fl {
+    to {
+        transform: translate(-40px, 50px) scale(1.15);
+    }
+}
+
+.hero-in {
+    display: grid;
+    grid-template-columns: 1.618fr 1fr;
+    gap: var(--s4);
+    align-items: center;
+    position: relative;
+}
+
+.eyebrow {
+    font-weight: 700;
+    letter-spacing: .14em;
+    font-size: .8rem;
+    color: var(--ob);
+    margin: 0 0 var(--s3);
+}
+
+.ln {
+    display: block;
+    overflow: hidden;
+    padding-bottom: .08em;
+}
+
+.ln > span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: up 1s var(--ease) .15s forwards;
+}
+
+.ln + .ln > span {
+    animation-delay: .3s;
+}
+
+.grad {
+    background: linear-gradient(100deg, var(--ob), var(--o2) 60%, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 50px;
+}
+
+@keyframes up {
+    to {
+        transform: none;
+    }
+}
+
+.lead {
+    font-size: 1.2rem;
+    max-width: 52ch;
+    margin: var(--s3) 0 var(--s4);
+}
+
+.cta {
+    display: flex;
+    gap: var(--s2);
+    flex-wrap: wrap;
+}
+
+.h-a {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fi .9s var(--ease) .6s forwards;
+}
+
+.cta.h-a {
+    animation-delay: .8s;
+}
+
+.stack.h-a {
+    animation-delay: .5s;
+}
+
+@keyframes fi {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==========================================
+   CATEGORY ORB - DESKTOP GRID
+   ========================================== */
+
+.stack {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1.05 / 1;
+    justify-self: center;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1.8fr)
+        minmax(0, 1.15fr);
+
+    grid-template-rows:
+        .8fr
+        1.4fr
+        .8fr;
+
+    grid-template-areas:
+        "c1 . c2"
+        "c3 orb c4"
+        "c5 . c6";
+
+    gap: clamp(.35rem, 1.3vw, .8rem);
+    align-items: center;
+    justify-items: center;
+}
+
+/* Central orange circle */
+
+.orb {
+    grid-area: orb;
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+
+    background: linear-gradient(145deg, var(--o2), var(--ob));
+    color: #fff;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 12px;
+
+    box-shadow:
+        0 30px 60px -20px var(--ob),
+        inset 0 0 0 10px rgba(255, 255, 255, .12);
+
+    animation: fl 9s ease-in-out infinite alternate;
+}
+
+.orb span {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(.85rem, 1.3vw, 1.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    padding: 0 5px;
+}
+
+.orb small {
+    font-size: clamp(.68rem, .9vw, .85rem);
+    line-height: 1.5;
+    margin-top: 6px;
+    opacity: .9;
+}
+
+/* Floating category chips */
+
+.chip {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+
+    width: max-content;
+    max-width: 100%;
+
+    background: #fff;
+    padding: .65rem .75rem;
+
+    border-radius: 999px;
+
+    font-weight: 700;
+    font-size: clamp(.68rem, .85vw, .85rem);
+
+    white-space: nowrap;
+
+    box-shadow: 0 12px 30px -12px rgba(57, 39, 31, .4);
+
+    z-index: 2;
+
+    animation: bob 6s ease-in-out infinite alternate;
+}
+
+.chip svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--o);
+}
+
+/* Individual category positions */
+
+.c1 {
+    grid-area: c1;
+    animation-delay: 0s;
+}
+
+.c2 {
+    grid-area: c2;
+    animation-delay: -1s;
+}
+
+.c3 {
+    grid-area: c3;
+    animation-delay: -2s;
+}
+
+.c4 {
+    grid-area: c4;
+    animation-delay: -3s;
+}
+
+.c5 {
+    grid-area: c5;
+    animation-delay: -4s;
+}
+
+.c6 {
+    grid-area: c6;
+    animation-delay: -5s;
+}
+
+@keyframes bob {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-9px);
+    }
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: auto;
+        padding: 7.5rem 0 3.5rem;
+    }
+
+    .hero-in {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+    }
+
+    .hero-in > div:first-child {
+        min-width: 0;
+    }
+
+    .stack {
+        width: min(100%, 460px);
+        max-width: 460px;
+        aspect-ratio: 1.05 / 1;
+        margin: 0 auto;
+    }
+
+    .orb span {
+        font-size: clamp(1rem, 2.8vw, 1.3rem);
+    }
+
+    .orb small {
+        font-size: clamp(.72rem, 1.8vw, .85rem);
+    }
+
+    .chip {
+        font-size: .85rem;
+        padding: .65rem .85rem;
+        gap: .45rem;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   Orb above, categories in two columns
+   ========================================== */
+
+@media (max-width: 560px) {
+
+    .hero {
+        padding: 7rem 0 3rem;
+    }
+
+    .hero-in {
+        gap: 2rem;
+    }
+
+    .grad {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .stack {
+        width: 100%;
+        max-width: 400px;
+
+        aspect-ratio: auto;
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        grid-template-areas:
+            "orb orb"
+            "c1 c2"
+            "c3 c4"
+            "c5 c6";
+
+        grid-template-rows: auto;
+        gap: .85rem;
+
+        padding: .5rem 0;
+    }
+
+    .orb {
+        grid-area: orb;
+
+        width: min(230px, 68vw);
+        aspect-ratio: 1 / 1;
+
+        justify-self: center;
+        margin-bottom: .8rem;
+
+        padding: 15px;
+    }
+
+    .orb span {
+        font-size: clamp(1rem, 4vw, 1.2rem);
+    }
+
+    .orb small {
+        font-size: .78rem;
+    }
+
+    .chip {
+        position: relative;
+
+        width: 100%;
+        max-width: none;
+        min-height: 46px;
+
+        justify-content: center;
+
+        padding: .55rem .45rem;
+        font-size: .78rem;
+        gap: .4rem;
+
+        animation-duration: 5s;
+    }
+
+    .chip svg {
+        width: 17px;
+        height: 17px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE PHONES
+   ========================================== */
+
+@media (max-width: 360px) {
+
+    .stack {
+        gap: .65rem;
+    }
+
+    .chip {
+        font-size: .68rem;
+        padding: .5rem .3rem;
+        gap: .3rem;
+        min-height: 42px;
+    }
+
+    .chip svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .orb {
+        width: 210px;
+        padding: 10px;
+    }
+
+    .orb span {
+        font-size: .95rem;
+    }
+
+    .orb small {
+        font-size: .7rem;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .rv,
+    .h-a {
+        opacity: 1;
+        transform: none;
+    }
+
+    .ln > span {
+        transform: none;
+    }
+}
+
+
+@keyframes fi {
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.stack {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 420px;
+    width: 100%;
+    justify-self: center
+}
+
+.orb {
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--o2), var(--ob));
+    color: #fff;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    box-shadow: 0 30px 60px -20px var(--ob), inset 0 0 0 10px rgba(255, 255, 255, .12);
+    animation: fl 9s ease-in-out infinite alternate
+}
+
+.orb span {
+    font: 800 5rem/1 'Bricolage Grotesque'
+}
+
+.orb small {
+    font-size: .85rem;
+    opacity: .9
+}
+
+.chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: #fff;
+    padding: .6rem 1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .9rem;
+    box-shadow: 0 12px 30px -12px rgba(57, 39, 31, .4);
+    animation: bob 6s ease-in-out infinite alternate;
+    z-index: 2
+}
+
+.chip svg {
+    width: 18px;
+    color: var(--o)
+}
+
+.c1 {
+    top: 2%;
+    left: 10%
+}
+
+.c2 {
+    top: 14%;
+    right: -2%;
+    animation-delay: -1s
+}
+
+.c3 {
+    bottom: 26%;
+    left: -6%;
+    animation-delay: -2s
+}
+
+.c4 {
+    bottom: 6%;
+    right: 6%;
+    animation-delay: -3s
+}
+
+.c5 {
+    bottom: -2%;
+    left: 28%;
+    animation-delay: -4s
+}
+
+@keyframes bob {
+    to {
+        transform: translateY(-14px)
+    }
+}
+
+/* About */
+.about {
+    display: grid;
+    grid-template-columns: 1.618fr 1fr;
+    gap: var(--s4) var(--s5)
+}
+
+.about h2 {
+    max-width: 14ch
+}
+
+.big {
+    font: 500 1.5rem/1.35 'Bricolage Grotesque';
+    margin-top: 0
+}
+
+.panel {
+    grid-column: 1/-1;
+    list-style: none;
+    padding: 0;
+    margin: var(--s3) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s2)
+}
+
+.panel li {
+    background: #fff;
+    border-radius: var(--r);
+    padding: var(--s3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    position: relative;
+    overflow: hidden;
+    transition: transform .4s var(--ease)
+}
+
+.panel li::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: .25
+}
+
+.panel li:hover {
+    transform: translateY(-6px)
+}
+
+svg.lucide {
+    width: 28px;
+    height: 28px;
+    color: var(--o);
+    transition: transform .4s var(--ease)
+}
+
+*:hover>svg.lucide {
+    transform: rotate(-8deg) scale(1.15)
+}
+
+/* Categories: asymmetric bento */
+.cats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--s2)
+}
+
+.cat {
+    grid-column: span 2;
+    background: #fff;
+    border-radius: var(--r);
+    padding: var(--s3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    position: relative;
+    overflow: hidden;
+    transition: transform .45s var(--ease), box-shadow .45s
+}
+
+.cat:nth-child(1) {
+    grid-column: span 3;
+    background: linear-gradient(140deg, var(--o2), var(--ob));
+    color: #fff
+}
+
+.cat:nth-child(1) svg {
+    color: #fff
+}
+
+.cat:nth-child(2) {
+    grid-column: span 3
+}
+
+.cat:nth-child(5) {
+    grid-column: span 3;
+    background: #FFEBD6
+}
+
+.cat:nth-child(6) {
+    grid-column: span 3
+}
+
+.cat:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 26px 40px -22px rgba(169, 71, 28, .6)
+}
+
+.cat p {
+    margin: 0;
+    flex: 1;
+    opacity: .85
+}
+
+.cat a {
+    font-weight: 700;
+    color: inherit;
+    border-bottom: 2px solid currentColor;
+    align-self: flex-start
+} */
+
+/* Brands */
+.bgroup {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: var(--s3);
+    padding: var(--s3) 0;
+    border-top: 1px solid rgba(57, 39, 31, .15);
+    align-items: center
+}
+
+.bgroup>b {
+    color: var(--ob)
+}
+
+.blist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2)
+}
+
+.brand {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1rem 1.6rem;
+    font: 800 1.2rem 'Bricolage Grotesque';
+    letter-spacing: -.01em;
+    color: #8a6f60;
+    filter: grayscale(1);
+    opacity: .75;
+    transition: .35s var(--ease)
+}
+
+.brand:hover {
+    filter: none;
+    opacity: 1;
+    color: var(--o);
+    transform: scale(1.08);
+    box-shadow: 0 14px 26px -14px var(--o)
+}
+
+.note {
+    font-size: .85rem;
+    opacity: .7;
+    max-width: 70ch;
+    margin-top: var(--s3)
+}
+
+/* Industries */
+.inds {
+    display: grid;
+    grid-template-columns: 1.618fr 1fr;
+    gap: var(--s3)
+}
+
+.ind-c {
+    position: relative;
+    border-radius: 24px;
+    padding: var(--s4);
+    background: rgba(255, 255, 255, .06);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .12);
+    transition: transform .5s var(--ease), background .5s
+}
+
+.ind-c:hover {
+    background: rgba(241, 132, 59, .16);
+    transform: translateY(-6px)
+}
+
+.ind-c:nth-child(1) {
+    grid-row: span 2;
+    background: linear-gradient(150deg, var(--ob), #5a2a14)
+}
+
+.ind-c:nth-child(1) h3 {
+    font-size: clamp(3rem, 7vw, 5.5rem)
+}
+
+.num {
+    font: 800 5rem/1 'Bricolage Grotesque';
+    color: var(--gold);
+    opacity: .35;
+    position: absolute;
+    right: var(--s3);
+    top: var(--s2)
+}
+
+.ind-c small {
+    display: block;
+    color: var(--gold);
+    margin: var(--s1) 0 var(--s2)
+}
+
+.ind-c p {
+    max-width: 42ch;
+    margin: 0
+}
+
+/* Catalogue */
+.tools {
+    display: flex;
+    gap: var(--s3);
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: var(--s3)
+}
+
+input,
+textarea {
+    font: inherit;
+    color: inherit
+}
+
+#search {
+    padding: .8rem 1.2rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(57, 39, 31, .25);
+    background: #fff;
+    min-width: 240px
+}
+
+.filters {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap
+}
+
+.fb {
+    border: 0;
+    background: #fff;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 500;
+    transition: .25s
+}
+
+.fb.on,
+.fb:hover {
+    background: var(--brown);
+    color: #fff
+}
+
+.prods {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--s2)
+}
+
+.prod {
+    background: linear-gradient(160deg, #fff, #FFF1E2);
+    border-radius: var(--r);
+    padding: var(--s3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    transition: transform .4s var(--ease), box-shadow .4s;
+    border: 1px solid transparent
+}
+
+.prod:hover {
+    transform: translateY(-6px);
+    border-color: var(--o2);
+    box-shadow: 0 20px 34px -20px var(--o)
+}
+
+.prod[hidden] {
+    display: none
+}
+
+.tag {
+    align-self: flex-start;
+    font-size: .75rem;
+    font-weight: 700;
+    background: var(--brown);
+    color: #fff;
+    border-radius: 999px;
+    padding: .15rem .7rem
+}
+
+.prod h3 {
+    font-size: 1.2rem;
+    flex: 1
+}
+
+.price {
+    font: 800 2rem 'Bricolage Grotesque';
+    color: var(--ob)
+}
+
+.price small {
+    font: 500 .9rem 'DM Sans';
+    color: var(--brown);
+    opacity: .7
+}
+
+.prod button {
+    align-self: flex-start;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--o);
+    cursor: pointer;
+    padding: 0;
+    border-bottom: 2px solid
+}
+
+/* Why */
+.why {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s2)
+}
+
+.why div {
+    background: #fff;
+    border-radius: var(--r);
+    padding: var(--s3);
+    display: flex;
+    gap: var(--s2);
+    align-items: center;
+    transition: transform .35s var(--ease)
+}
+
+.why div:hover {
+    transform: translateX(6px)
+}
+
+/* Form */
+.quote {
+    display: grid;
+    grid-template-columns: 1fr 1.618fr;
+    gap: var(--s5);
+    align-items: start
+}
+
+.form {
+    background: #fff;
+    border-radius: 24px;
+    padding: var(--s4);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+    box-shadow: 0 30px 60px -36px var(--ob)
+}
+
+.form label {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    font-weight: 700;
+    font-size: .9rem
+}
+
+.full {
+    grid-column: 1/-1
+}
+
+.form input,
+.form textarea {
+    padding: .75rem .9rem;
+    border-radius: 12px;
+    border: 1.5px solid rgba(57, 39, 31, .2);
+    background: var(--cream);
+    font-weight: 400
+}
+
+.form .bad {
+    border-color: #c0392b;
+    background: #fdecea
+}
+
+.err {
+    color: #b3261e;
+    margin: 0;
+    font-weight: 700;
+    min-height: 1.2em
+}
+
+.acts,
+.acts2 {
+    display: flex;
+    gap: var(--s2);
+    flex-wrap: wrap
+}
+
+/* Contact + footer */
+.contact {
+    background: linear-gradient(135deg, var(--ob), var(--o));
+    color: #fff
+}
+
+.contact h2 {
+    color: #fff
+}
+
+.cgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4)
+}
+
+address {
+    font: 500 1.6rem/1.3 'Bricolage Grotesque';
+    font-style: normal
+}
+
+.clist {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem
+}
+
+.clist a {
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px
+}
+
+.acts2 {
+    grid-column: 1/-1
+}
+
+.contact .btn-p {
+    background: #fff;
+    color: var(--ob)
+}
+
+.foot {
+    background: #2a1b14;
+    color: #EBD6C6;
+    padding: var(--s5) 0 var(--s3)
+}
+
+.foot img {
+    border-radius: 50%
+}
+
+.fgrid {
+    display: grid;
+    grid-template-columns: 1.618fr 1fr 1fr 1.2fr;
+    gap: var(--s4)
+}
+
+.fgrid a,
+.fgrid b {
+    display: block;
+    margin-bottom: .4rem
+}
+
+.fgrid b {
+    color: var(--gold)
+}
+
+.fgrid a:hover {
+    color: #fff
+}
+
+.copy {
+    margin-top: var(--s4);
+    font-size: .85rem;
+    opacity: .7;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    padding-top: var(--s3)
+}
+
+/* Scroll reveal */
+.rv {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s var(--ease), transform .8s var(--ease);
+    transition-delay: var(--d, 0s)
+}
+
+.rv.in {
+    opacity: 1;
+    transform: none
+}
+
+@media(max-width:900px) {
+
+    .hero-in,
+    .about,
+    .inds,
+    .quote,
+    .cgrid {
+        grid-template-columns: 1fr
+    }
+
+    .stack {
+        max-width: 320px
+    }
+
+    .panel,
+    .why {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .cats {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .cat,
+    .cat:nth-child(n) {
+        grid-column: span 1
+    }
+
+    .cat:nth-child(1) {
+        grid-column: 1/-1
+    }
+
+    .fgrid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .ind-c:nth-child(1) {
+        grid-row: auto
+    }
+
+    .bgroup {
+        grid-template-columns: 1fr
+    }
+
+    .burger {
+        display: block
+    }
+
+    .nav-cta {
+        display: none
+    }
+
+    #menu {
+        position: fixed;
+        inset: 64px 0 auto;
+        background: var(--cream);
+        flex-direction: column;
+        padding: var(--s3);
+        gap: .4rem;
+        clip-path: inset(0 0 100% 0);
+        transition: clip-path .45s var(--ease);
+        box-shadow: 0 20px 30px -20px rgba(57, 39, 31, .4)
+    }
+
+    #menu.open {
+        clip-path: inset(0)
+    }
+
+    .ind {
+        display: none
+    }
+
+    #menu a {
+        font-size: 1.2rem
+    }
+}
+
+@media(max-width:560px) {
+
+    .panel,
+    .why,
+    .cats,
+    .form,
+    .fgrid {
+        grid-template-columns: 1fr
+    }
+
+    .cat:nth-child(n) {
+        grid-column: 1/-1
+    }
+
+    .form {
+        padding: var(--s3)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .rv,
+    .h-a {
+        opacity: 1;
+        transform: none
+    }
+
+    .ln>span {
+        transform: none
+    }
+}
+
+
+
+
+/* Goodluck Suppliers Brand Logo */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    text-decoration: none;
+    color: #713b25;
+
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.logo span {
+    display: inline-block;
+    margin: 0;
+    line-height: 1.2;
+    color: #713b25;
+    transition: color 0.25s ease;
+}
+
+.logo:hover span {
+    color: #D96824;
+}
+
+
+
+
+/* ==========================================
+   GOODLUCK SUPPLIERS - RESPONSIVE HERO FIX
+   ========================================== */
+
+/* Better central orb text */
+.orb span {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1rem, 1.3vw, 1.3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    padding: 0 10px;
+}
+
+.orb small {
+    font-size: clamp(.72rem, 1vw, .85rem);
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: auto;
+        padding: 7.5rem 0 3.5rem;
+    }
+
+    .hero-in {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+    }
+
+    .hero-in > div:first-child {
+        min-width: 0;
+    }
+
+    .stack {
+        width: min(100%, 360px);
+        max-width: 360px;
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+        justify-self: center;
+        position: relative;
+    }
+
+    /* Central orange circle */
+    .orb {
+        inset: 27%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+    }
+
+    /* Floating category labels */
+    .chip {
+        padding: .55rem .8rem;
+        font-size: .82rem;
+        gap: .4rem;
+        white-space: nowrap;
+        max-width: max-content;
+        animation: mobileBob 5s ease-in-out infinite alternate;
+    }
+
+    .chip svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+    }
+
+    /* Keep all five labels inside the illustration */
+    .c1 {
+        top: 4%;
+        left: 3%;
+        right: auto;
+        bottom: auto;
+    }
+
+    .c2 {
+        top: 4%;
+        right: 3%;
+        left: auto;
+        bottom: auto;
+    }
+
+    .c3 {
+        bottom: 22%;
+        left: 0;
+        top: auto;
+        right: auto;
+    }
+
+    .c4 {
+        bottom: 22%;
+        right: 0;
+        top: auto;
+        left: auto;
+    }
+
+    .c5 {
+        bottom: 0;
+        left: 50%;
+        right: auto;
+        top: auto;
+        translate: -50% 0;
+    }
+
+    @keyframes mobileBob {
+        from {
+            transform: translateY(0);
+        }
+
+        to {
+            transform: translateY(-6px);
+        }
+    }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 560px) {
+
+    .hero {
+        padding: 7rem 0 3rem;
+    }
+
+    .hero-in {
+        gap: 2rem;
+    }
+
+    .stack {
+        width: min(100%, 340px);
+        max-width: 340px;
+    }
+
+    .orb {
+        inset: 28%;
+        padding: 8px;
+    }
+
+    .orb span {
+        font-size: clamp(.9rem, 4vw, 1.1rem);
+        line-height: 1.1;
+    }
+
+    .orb small {
+        font-size: .72rem;
+    }
+
+    .chip {
+        font-size: .75rem;
+        padding: .45rem .65rem;
+        gap: .35rem;
+    }
+
+    .chip svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .c1 {
+        top: 5%;
+        left: 1%;
+    }
+
+    .c2 {
+        top: 5%;
+        right: 1%;
+    }
+
+    .c3 {
+        bottom: 23%;
+        left: 0;
+    }
+
+    .c4 {
+        bottom: 23%;
+        right: 0;
+    }
+
+    .c5 {
+        bottom: 1%;
+    }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+
+    .stack {
+        width: 100%;
+    }
+
+    .chip {
+        font-size: .69rem;
+        padding: .4rem .55rem;
+    }
+
+    .orb {
+        inset: 29%;
+    }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .chip,
+    .orb {
+        animation: none !important;
+    }
+}
+
+
+
+.chip.c6 {
+    top: 62%;
+    right: 4%;
+}
+
+
+
+
+
+/* ==========================================
+   BRANDS SECTION - RESPONSIVE LAYOUT
+   Category on the left, brands on the right
+   ========================================== */
+
+#brandGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Individual brand category row */
+.bgroup {
+    display: grid;
+    grid-template-columns: minmax(160px, 0.32fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+
+    padding: 1.4rem 0;
+    border-top: 1px solid rgba(57, 39, 31, .15);
+}
+
+/* Category name on the left */
+.bgroup > b {
+    color: var(--ob);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+/* Brand containers on the right */
+.blist {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem;
+    min-width: 0;
+}
+
+/* Individual brand names */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+    border-radius: 14px;
+
+    padding: 1rem 1.5rem;
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+
+    letter-spacing: -.01em;
+    line-height: 1.3;
+    color: #8a6f60;
+
+    filter: grayscale(1);
+    opacity: .85;
+
+    transition:
+        transform .35s var(--ease),
+        box-shadow .35s var(--ease),
+        color .35s,
+        opacity .35s;
+}
+
+.brand:hover {
+    filter: none;
+    opacity: 1;
+    color: var(--o);
+    transform: translateY(-4px);
+
+    box-shadow: 0 14px 26px -14px var(--o);
+}
+
+/* Brand disclaimer */
+.note {
+    font-size: .9rem;
+    opacity: .7;
+    max-width: 70ch;
+    margin-top: var(--s3);
+}
+
+
+/* ==========================================
+   TABLET - 901px to 1200px
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .bgroup {
+        grid-template-columns: 155px minmax(0, 1fr);
+        gap: 1rem;
+        padding: 1.2rem 0;
+    }
+
+    .bgroup > b {
+        font-size: 1.2rem;
+    }
+
+    .brand {
+        font-size: 1.15rem;
+        padding: .85rem 1.1rem;
+    }
+
+    .blist {
+        gap: .65rem;
+    }
+}
+
+
+/* ==========================================
+   MOBILE - 561px to 700px
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    .bgroup {
+        grid-template-columns: 125px minmax(0, 1fr);
+        gap: .8rem;
+    }
+
+    .bgroup > b {
+        font-size: 1.05rem;
+    }
+
+    .brand {
+        font-size: 1rem;
+        padding: .75rem .9rem;
+        border-radius: 12px;
+    }
+
+    .blist {
+        gap: .55rem;
+    }
+}
+
+
+/* ==========================================
+   SMALL MOBILE - 360px to 560px
+   Keep category on the left
+   ========================================== */
+
+@media (max-width: 560px) {
+
+    .bgroup {
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: .65rem;
+        padding: 1rem 0;
+    }
+
+    .bgroup > b {
+        font-size: .95rem;
+        line-height: 1.35;
+    }
+
+    .brand {
+        font-size: .9rem;
+        padding: .7rem .75rem;
+        border-radius: 11px;
+    }
+
+    .blist {
+        gap: .5rem;
+    }
+
+}
+
+
+/* ==========================================
+   VERY SMALL MOBILE - 359px and below
+   ========================================== */
+
+@media (max-width: 359px) {
+
+    .bgroup {
+        grid-template-columns: 85px minmax(0, 1fr);
+        gap: .5rem;
+    }
+
+    .bgroup > b {
+        font-size: .85rem;
+    }
+
+    .brand {
+        font-size: .82rem;
+        padding: .6rem .65rem;
+    }
+
+    .blist {
+        gap: .4rem;
+    }
+
+}
