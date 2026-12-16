@@ -2,4 +2,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: www.goodlucksuppliers.in
+Sitemap: https://www.goodlucksuppliers.in/sitemap.xml
+
